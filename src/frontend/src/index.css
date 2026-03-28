@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.875rem;
+
+    /* Cafe Tesu Palette — OKLCH raw L C H */
+    /* Espresso brown #2A1A12 */
+    --espresso: 0.185 0.045 45;
+    /* Warm cream #F6F1E8 */
+    --cream: 0.963 0.018 88;
+    /* Cream dark #F3EDE2 */
+    --cream-dark: 0.947 0.022 85;
+    /* Gold #C9A46A */
+    --gold: 0.725 0.1 65;
+    /* Gold light #D3B27A */
+    --gold-light: 0.755 0.095 68;
+    /* Body text #3A2A22 */
+    --brown-body: 0.255 0.042 45;
+    /* Warm gray border #E7DED2 */
+    --warm-border: 0.902 0.022 78;
+
+    /* shadcn token overrides for light / cafe mode */
+    --background: 0.963 0.018 88;
+    --foreground: 0.255 0.042 45;
+    --card: 1 0 0;
+    --card-foreground: 0.255 0.042 45;
+    --popover: 1 0 0;
+    --popover-foreground: 0.255 0.042 45;
+    --primary: 0.725 0.1 65;
+    --primary-foreground: 0.185 0.045 45;
+    --secondary: 0.947 0.022 85;
+    --secondary-foreground: 0.255 0.042 45;
+    --muted: 0.947 0.022 85;
+    --muted-foreground: 0.5 0.03 60;
+    --accent: 0.725 0.1 65;
+    --accent-foreground: 0.185 0.045 45;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.902 0.022 78;
+    --input: 0.902 0.022 78;
+    --ring: 0.725 0.1 65;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.947 0.022 85;
+    --sidebar-foreground: 0.255 0.042 45;
+    --sidebar-primary: 0.725 0.1 65;
+    --sidebar-primary-foreground: 0.185 0.045 45;
+    --sidebar-accent: 0.963 0.018 88;
+    --sidebar-accent-foreground: 0.255 0.042 45;
+    --sidebar-border: 0.902 0.022 78;
+    --sidebar-ring: 0.725 0.1 65;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Playfair Display", serif;
+  }
+
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+
+  .bg-espresso {
+    background-color: oklch(var(--espresso));
+  }
+
+  .bg-cream {
+    background-color: oklch(var(--cream));
+  }
+
+  .bg-cream-dark {
+    background-color: oklch(var(--cream-dark));
+  }
+
+  .border-warm {
+    border-color: oklch(var(--warm-border));
+  }
+
+  .text-espresso {
+    color: oklch(var(--espresso));
+  }
+
+  .text-brown {
+    color: oklch(var(--brown-body));
+  }
+
+  .btn-gold {
+    background-color: oklch(var(--gold));
+    color: oklch(var(--espresso));
+    font-weight: 600;
+    transition: background-color 0.2s, transform 0.15s;
+  }
+
+  .btn-gold:hover {
+    background-color: oklch(var(--gold-light));
+    transform: translateY(-1px);
+  }
+
+  .btn-outline-white {
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    color: white;
+    font-weight: 600;
+    transition: background-color 0.2s, transform 0.15s;
+  }
+
+  .btn-outline-white:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+  }
+
+  .card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(42, 26, 18, 0.14);
+  }
+
+  .gallery-img {
+    transition: transform 0.4s ease;
+    overflow: hidden;
+  }
+
+  .gallery-img:hover img {
+    transform: scale(1.07);
+  }
+}
